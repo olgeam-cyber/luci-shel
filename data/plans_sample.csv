@@ -1,0 +1,5 @@
+plan_code,name,nights,base_room_type,min_pax,includes_addons,meal_plan,price_per_person_low,price_per_person_high,notes
+SURF_2N_PP,Plan Surf 2N (por persona),2,dorm_bed,1,surf_class,breakfast,350000,390000,"Incluye 1 clase de surf, alojamiento en cama compartida y desayuno"
+WHALES_2N_TI,Plan Ballenas 2N (todo incluido),2,private_double,2,whale|transfer,full_board,680000,740000,Premium en temporada de ballenas; sujeto a cupos por marea/clima
+BHM_DEST_2N,Plan Destino Bahía Málaga 2N,2,private_double,2,waterfall|natural_pool,breakfast,430000,510000,Paquete naturaleza: cascadas y piscinas naturales
+MIX_3N,Plan MIX 3N (Surf + Ballenas + Cascadas),3,private_double,2,surf_class|whale|waterfall,half_board,900000,1030000,Experiencia completa en 3 noches

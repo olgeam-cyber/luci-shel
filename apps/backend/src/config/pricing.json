@@ -1,0 +1,58 @@
+{
+  "high_season_months": [
+    1,
+    7,
+    8,
+    9,
+    10,
+    12
+  ],
+  "rules": {
+    "min_nights_low": 1,
+    "min_nights_high": 2,
+    "child_discount_pct_on_meals_addons": 30,
+    "child_age_max": 12
+  },
+  "room_rates": {
+    "dorm_bed": {
+      "low": 75000,
+      "high": 95000,
+      "unit": "person"
+    },
+    "private_double": {
+      "low": 240000,
+      "high": 300000,
+      "unit": "room"
+    },
+    "triple": {
+      "low": 300000,
+      "high": 360000,
+      "unit": "room"
+    },
+    "family": {
+      "low": 420000,
+      "high": 500000,
+      "unit": "room"
+    }
+  },
+  "addons": {
+    "surf_class": 150000,
+    "whale": 180000,
+    "waterfall": 90000,
+    "natural_pool": 70000,
+    "meal": 50000,
+    "transfer": 70000,
+    "photo_session": 100000,
+    "board_rental": 50000
+  },
+  "meal_plans": {
+    "none": 0,
+    "breakfast": 25000,
+    "half_board": 70000,
+    "full_board": 90000
+  },
+  "fees": {
+    "platform_fee_pct": 0,
+    "tax_pct": 0
+  }
+}

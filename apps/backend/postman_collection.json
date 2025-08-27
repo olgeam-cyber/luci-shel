@@ -1,0 +1,185 @@
+{
+  "info": {
+    "name": "SHEL LUCI Backend",
+    "_postman_id": "a1111111-b222-4ccc-8ddd-eeeeffff0000",
+    "description": "Colecci\u00f3n de pruebas para el backend de LUCI - Surf House Estilo Libre",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/health"
+      }
+    },
+    {
+      "name": "Availability",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/availability?checkin=2025-09-05&checkout=2025-09-07&pax=2"
+      }
+    },
+    {
+      "name": "Quote",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/quotes",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"checkin\": \"2025-09-05\", \"checkout\": \"2025-09-07\", \"pax\": 2, \"addons\": [\"surf_class\", \"whale\"]}"
+        }
+      }
+    },
+    {
+      "name": "Payment Link (Wompi)",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/payments/wompi/link",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"amount_cents\": 900000, \"email\": \"guest@example.com\", \"reference\": \"TEST-REF-001\", \"redirect_url\": \"https://surfhouseestilolibre.com/pago-ok\"}"
+        }
+      }
+    },
+    {
+      "name": "Create Booking",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/bookings",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"guest\": {\"full_name\": \"Invitado Test\", \"email\": \"guest@example.com\"}, \"stay\": {\"checkin\": \"2025-09-05\", \"checkout\": \"2025-09-07\", \"adults\": 2}, \"items\": [{\"type\": \"room\", \"room_type\": \"doble\"}], \"payment\": {\"reference\": \"TEST-REF-001\"}}"
+        }
+      }
+    },
+    {
+      "name": "Add Addon",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/bookings/BOOKING_ID/addons",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"addon\": \"surf_class\", \"qty\": 1, \"price_cents\": 120000}"
+        }
+      }
+    },
+    {
+      "name": "Check-in Online",
+      "request": {
+        "method": "PATCH",
+        "url": "{{BASE_URL}}/api/bookings/checkin",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"bookingId\": \"BOOKING_ID\", \"document\": {\"type\": \"CC\", \"number\": \"123456\"}, \"contact\": {\"whatsapp\": \"+573006256212\"}}"
+        }
+      }
+    },
+    {
+      "name": "Webhook Wompi",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/webhooks/wompi",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "disabled": false
+          },
+          {
+            "key": "x-signature",
+            "value": "SIGNATURE_HERE"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"event\": {\"event\": \"transaction.updated\", \"data\": {\"status\": \"APPROVED\", \"reference\": \"TEST-REF-001\"}}}"
+        }
+      }
+    },
+    {
+      "name": "Webhook Meta - Verify",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/webhooks/meta?hub.mode=subscribe&hub.verify_token=verifica_shel&hub.challenge=12345"
+      }
+    },
+    {
+      "name": "Webhook Meta - Inbound",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/webhooks/meta",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"object\": \"whatsapp_business_account\", \"entry\": [{}]}"
+        }
+      }
+    },
+    {
+      "name": "Plans",
+      "request": {
+        "method": "GET",
+        "url": "{{BASE_URL}}/api/plans"
+      }
+    },
+    {
+      "name": "Quote by Plan",
+      "request": {
+        "method": "POST",
+        "url": "{{BASE_URL}}/api/quotes/plan",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"plan_code\": \"SURF_2N_PP\", \"checkin\": \"2025-09-05\", \"adults\": 2, \"kids\": 0}"
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:8080"
+    }
+  ]
+}

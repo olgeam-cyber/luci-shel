@@ -1,0 +1,42 @@
+
+services:
+  - type: web
+    name: shel-luci-backend
+    env: node
+    plan: starter
+    buildCommand: "cd apps/backend && npm install"
+    startCommand: "cd apps/backend && npm start"
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 8080
+      - key: LOBBY_BASE_URL
+        sync: false
+      - key: LOBBY_TOKEN
+        sync: false
+      - key: ALLOWED_IPS
+        sync: false
+      - key: WOMPI_PUBLIC_KEY
+        sync: false
+      - key: WOMPI_PRIVATE_KEY
+        sync: false
+      - key: WOMPI_EVENT_SECRET
+        sync: false
+      - key: WOMPI_BASE_URL
+        value: https://production.wompi.co
+      - key: META_WA_PHONE_NUMBER_ID
+        sync: false
+      - key: META_WA_ACCESS_TOKEN
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: META_VERIFY_TOKEN
+        value: verifica_shel
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+databases:
+  - name: shel_db

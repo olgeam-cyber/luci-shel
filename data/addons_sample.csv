@@ -1,0 +1,9 @@
+type,name,price_cents,unit,active
+surf_class,Clase de Surf (1h),150000,person,TRUE
+whale,Avistamiento de Ballenas,180000,person,TRUE
+waterfall,Tour Cascadas,90000,person,TRUE
+natural_pool,Piscinas Naturales,70000,person,TRUE
+meal,Alimentación (por comida),50000,person,TRUE
+transfer,Transporte Buenaventura→Ladrilleros,70000,person,TRUE
+photo_session,Sesión de Fotos Surf,100000,unit,TRUE
+board_rental,Alquiler de Tabla (día),50000,unit,TRUE
